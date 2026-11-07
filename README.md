@@ -1,46 +1,51 @@
-# File Downloader 📥
+# File Downloader
 
-A lightweight Python CLI tool for downloading files from direct URLs with streaming download, automatic filename detection, and real-time progress tracking.
+Download files from direct HTTP and HTTPS links using a small Python command-line tool. It streams data to disk, shows progress, and uses safe filenames.
 
-## 🚀 Features
-- **Memory Efficient**: Uses HTTP chunk streaming (`8 KB` chunks) to handle large file downloads without consuming excessive RAM.
-- **Smart Filename Detection**: Automatically extracts the original filename from HTTP `Content-Disposition` headers or the URL path.
-- **Custom Filename Option**: Allows specifying a custom target filename before starting the download.
-- **Real-Time Progress Bar**: Interactive progress bar powered by `tqdm` showing downloaded size, total file size, and download speed.
-- **User-Agent Spoofing**: Includes standard browser request headers to prevent server-side access blocks.
-- **Default Output Folder**: Saves files directly to the user's OS `Downloads` directory.
+## Features
 
-## 🛠️ Installation & Setup
+- Streams downloads instead of loading entire files into memory.
+- Reads filenames from HTTP headers or the URL; an optional custom filename is supported.
+- Reports download progress and speed in the terminal.
+- Saves files to the user's `Downloads` folder and avoids overwriting existing files.
+- Writes to a temporary file and only creates the final file after the download completes.
+- Supports HTTP and HTTPS links.
 
-1. **Navigate to project directory**:
+## Requirements
+
+- Python 3.10 or newer
+- Packages listed in `requirements.txt`
+
+## Setup
+
+1. Clone the repository:
    ```bash
-   cd "File downloader"
+   git clone https://github.com/Helvior-dev/File-Downloader.git
+   cd File-Downloader
    ```
 
-2. **Create & activate virtual environment**:
-   - **Windows (PowerShell)**:
+2. Create and activate a virtual environment:
+   - Windows PowerShell:
      ```powershell
-     python -m venv venv
-     .\venv\Scripts\Activate.ps1
+      python -m venv venv
+      .\venv\Scripts\Activate.ps1
      ```
-   - **Linux / macOS**:
+   - Linux or macOS:
      ```bash
-     python3 -m venv venv
-     source venv/bin/activate
+      python3 -m venv venv
+      source venv/bin/activate
      ```
 
-3. **Install dependencies**:
+3. Install dependencies:
    ```bash
    pip install -r requirements.txt
    ```
 
-4. **Run**:
+4. Run the downloader:
    ```bash
    python file_downloader.py
    ```
 
-## 📝 Usage Example
-When executed:
-1. Enter the direct file URL (e.g., `https://example.com/archive.zip`).
-2. Optionally enter a custom filename (or press Enter to use the default detected filename).
-3. Monitor the download progress bar in your terminal.
+## Usage
+
+Run `python file_downloader.py`, enter a direct HTTP or HTTPS URL, and optionally provide a filename. Downloads are saved in the `Downloads` folder. If the filename already exists, a numbered suffix is added rather than replacing the existing file.

@@ -1,5 +1,6 @@
 # Virtual Environment
 venv/
+.venv/
 ENV/
 env/
 
@@ -7,6 +8,11 @@ env/
 __pycache__/
 *.py[cod]
 *$py.class
+*.part
+
+# Local development notes
+AGENTS.md
+PROJECT_STATE.md
 
 # IDE
 .idea/
